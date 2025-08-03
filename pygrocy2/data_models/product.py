@@ -212,6 +212,7 @@ class ShoppingListProduct(DataModel):
         self._product_id = raw_shopping_list.product_id
         self._note = raw_shopping_list.note
         self._amount = raw_shopping_list.amount
+        self._done = raw_shopping_list.done
         self._product = None
 
     def get_details(self, api_client: GrocyApiClient):
@@ -233,6 +234,10 @@ class ShoppingListProduct(DataModel):
     @property
     def note(self) -> str:
         return self._note
+
+    @property
+    def done(self) -> int:
+        return self._done
 
     @property
     def product(self) -> Product:
